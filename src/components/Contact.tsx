@@ -3,7 +3,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { MapPin, Clock, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toasts';
 
 const Contact = () => {
@@ -67,7 +67,21 @@ const Contact = () => {
     }));
   };
 
-  const contactInfo = [
+  const contactInfo: { icon: JSX.Element; title: string; details: string; description: string; href?: string }[] = [
+    {
+      icon: <Mail className="h-6 w-6" />,
+      title: "Email Us",
+      details: "fusionfrontsofficial@gmail.com",
+      description: "Send us an email anytime",
+      href: "mailto:fusionfrontsofficial@gmail.com"
+    },
+    {
+      icon: <Phone className="h-6 w-6" />,
+      title: "Call Us",
+      details: "+92 324 4494808",
+      description: "Talk to our team directly",
+      href: "tel:+923244494808"
+    },
     {
       icon: <MapPin className="h-6 w-6" />,
       title: "Location",
@@ -199,9 +213,11 @@ const Contact = () => {
                       <div className="text-primary">
                         {info.icon}
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <h4 className="font-semibold mb-1">{info.title}</h4>
-                        <p className="text-primary font-medium mb-1">{info.details}</p>
+                        <p className="text-primary font-medium mb-1 break-words">
+                          {info.href ? <a href={info.href} className="hover:underline">{info.details}</a> : info.details}
+                        </p>
                         <p className="text-sm text-muted-foreground">{info.description}</p>
                       </div>
                     </div>

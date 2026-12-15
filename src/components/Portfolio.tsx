@@ -52,6 +52,7 @@ interface Project {
   title: string;
   description: string;
   aiIdea: string;
+  credit?: { text: string; label: string; url: string };
   tags: string[];
   image?: { small: string; large: string; alt: string };
   art?: ReactNode;
@@ -62,6 +63,7 @@ const projects: Project[] = [
     title: "React Native Toastify",
     description:
       "A highly popular React Native toast notification library with over 20 million downloads worldwide, offering customizable and user-friendly alerts for mobile apps.",
+    credit: { text: "Created by our former teammate Zahid Ali.", label: "View on npm", url: "https://www.npmjs.com/package/toastify-react-native" },
     aiIdea: "Alerts that learn which messages matter to each user and group the rest.",
     art: <ToastArt />,
     tags: ["React Native", "Library", "UI/UX", "Notifications"],
@@ -133,6 +135,14 @@ const Portfolio = () => (
               <CardDescription className="text-muted-foreground">
                 {project.description}
               </CardDescription>
+              {project.credit && (
+                <p className="text-sm">
+                  {project.credit.text}{' '}
+                  <a href={project.credit.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+                    {project.credit.label}
+                  </a>
+                </p>
+              )}
             </CardHeader>
 
             <CardContent className="flex flex-col flex-1 gap-5">
