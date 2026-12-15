@@ -205,7 +205,7 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
               {contactInfo.map((info, index) => (
                 <Card key={index} className="bg-card border-border hover:border-primary/50 transition-all duration-300">
                   <CardContent className="p-6">
