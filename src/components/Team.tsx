@@ -13,7 +13,7 @@ const Team = () => {
     {
       id: 1,
       name: "Syed Hassnain",
-      designation: "CEO & Lead Developer",
+      designation: "CTO - Lead Developer",
       image: Hassnain,
       imageLarge: HassnainLarge,
       imagePosition: "top",
@@ -21,6 +21,15 @@ const Team = () => {
     },
     {
       id: 2,
+      name: "Armughan Javed",
+      designation: "CEO - Principal AI Engineer",
+      image: Armughan,
+      imageLarge: ArmughanLarge,
+      imagePosition: "top",
+      linkedin: "https://www.linkedin.com/in/m-armughan-javed-9674b81b6/"
+    },
+    {
+      id: 3,
       name: "Raza Haider",
       designation: "Senior Software Engineer",
       image: Raza,
@@ -28,22 +37,13 @@ const Team = () => {
       linkedin: "https://www.linkedin.com/in/razah1214/"
     },
     {
-      id: 3,
+      id: 4,
       name: "Syed Hussain Iqrar",
       designation: "Senior Software Engineer",
       image: Hussain,
       imageLarge: HussainLarge,
       imagePosition: "top",
       linkedin: "https://www.linkedin.com/in/syed-hussain-iqrar-71388b236/"
-    },
-    {
-      id: 4,
-      name: "Armughan Javed",
-      designation: "Senior AI Engineer",
-      image: Armughan,
-      imageLarge: ArmughanLarge,
-      imagePosition: "top",
-      linkedin: "https://www.linkedin.com/in/m-armughan-javed-9674b81b6/"
     },
   ];
 
