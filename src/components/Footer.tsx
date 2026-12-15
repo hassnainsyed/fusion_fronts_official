@@ -1,26 +1,9 @@
-import { useState } from "react";
 import { ArrowUp } from 'lucide-react';
 import { Button } from './ui/button';
-import LegalModal from "./ui/legal-modal";
 
 const Footer = () => {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalTitle, setModalTitle] = useState("");
-  const [modalContent, setModalContent] = useState("");
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openModal = (type: "privacy" | "terms") => {
-    if (type === "privacy") {
-      setModalTitle("Privacy Policy");
-      setModalContent(`This is our privacy policy.\n\nWe respect your data and do not share it with third parties.`);
-    } else {
-      setModalTitle("Terms of Service");
-      setModalContent(`These are our terms of service.\n\nBy using our services, you agree to comply with all applicable laws.`);
-    }
-    setModalOpen(true);
   };
 
   const currentYear = new Date().getFullYear();
@@ -48,7 +31,7 @@ const Footer = () => {
             <ul className="space-y-3">
               <li>
                 <a
-                  href="#home"
+                  href="/#home"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Home
@@ -56,7 +39,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="#services"
+                  href="/#services"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Services
@@ -64,7 +47,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="#portfolio"
+                  href="/#portfolio"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Portfolio
@@ -72,7 +55,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="#about"
+                  href="/#about"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   About
@@ -80,7 +63,7 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="#contact"
+                  href="/#contact"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Contact
@@ -111,18 +94,18 @@ const Footer = () => {
           </div>
           
           <div className="flex items-center space-x-6">
-            <button
+            <a
+              href="/privacy"
               className="text-muted-foreground hover:text-primary text-sm transition-colors"
-              onClick={() => openModal("privacy")}
             >
               Privacy Policy
-            </button>
-            <button
+            </a>
+            <a
+              href="/terms"
               className="text-muted-foreground hover:text-primary text-sm transition-colors"
-              onClick={() => openModal("terms")}
             >
-              Terms of Service
-            </button>
+              Terms and Conditions
+            </a>
             <Button 
               variant="ghost" 
               size="sm" 
@@ -135,14 +118,6 @@ const Footer = () => {
           </div>
         </div>
       </div>
-
-      {/* Legal Modal */}
-      <LegalModal
-        open={modalOpen}
-        title={modalTitle}
-        content={modalContent}
-        onClose={() => setModalOpen(false)}
-      />
     </footer>
   );
 };
