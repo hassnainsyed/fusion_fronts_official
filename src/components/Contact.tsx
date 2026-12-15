@@ -216,7 +216,7 @@ const Contact = () => {
                       <div className="min-w-0">
                         <h4 className="font-semibold mb-1">{info.title}</h4>
                         <p className="text-primary font-medium mb-1 break-words">
-                          {info.href ? <a href={info.href} className="hover:underline">{info.details}</a> : info.details}
+                          {info.href ? <a href={info.href} className="hover:underline whitespace-nowrap text-sm xl:text-[0.9rem]">{info.details}</a> : info.details}
                         </p>
                         <p className="text-sm text-muted-foreground">{info.description}</p>
                       </div>
