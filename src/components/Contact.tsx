@@ -1,11 +1,10 @@
-import { useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toasts';
-import emailjs from '@emailjs/browser';
 
 const Contact = () => {
   const { toast } = useToast();
@@ -17,15 +16,31 @@ const Contact = () => {
     message: ''
   });
 
+  const [sending, setSending] = useState(false);
+
+  // "Discuss these ideas" in the industries section starts the message for the visitor
+  useEffect(() => {
+    const onBrief = (e: Event) => {
+      const message = (e as CustomEvent<string>).detail;
+      setFormData((prev) => ({ ...prev, message }));
+    };
+    window.addEventListener('ff:brief', onBrief);
+    return () => window.removeEventListener('ff:brief', onBrief);
+  }, []);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formRef.current) return;
+    const form = formRef.current;
+    if (!form || sending) return;
+    setSending(true);
 
-    emailjs
-      .sendForm('service_xx9zz2h', 'template_ur1u7tv', formRef.current, {
+    // Loaded only when someone sends a message, to keep the first visit light
+    import('@emailjs/browser')
+      .then(({ default: emailjs }) => emailjs
+      .sendForm('service_xx9zz2h', 'template_ur1u7tv', form, {
         publicKey: 're5xAA-1bG2TAEtJO',
-      })
+      }))
       .then(
         () => {
           toast({
@@ -37,11 +52,12 @@ const Contact = () => {
         (error) => {
           toast({
             title: "Failed to Send",
-            description: error.text || "Something went wrong, please try again later.",
+            description: error?.text || "Something went wrong, please try again later.",
             variant: "destructive",
           });
         }
-      );
+      )
+      .finally(() => setSending(false));
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -51,22 +67,24 @@ const Contact = () => {
     }));
   };
 
-  const contactInfo = [
+  const contactInfo: { icon: JSX.Element; title: string; details: string; description: string; href?: string }[] = [
     {
       icon: <Mail className="h-6 w-6" />,
       title: "Email Us",
-      details: "hello@fusionfronts.com",
-      description: "Send us an email anytime"
+      details: "fusionfrontsofficial@gmail.com",
+      description: "Send us an email anytime",
+      href: "mailto:fusionfrontsofficial@gmail.com"
     },
     {
       icon: <Phone className="h-6 w-6" />,
       title: "Call Us",
-      details: "+1 (555) 123-4567",
-      description: "Feel free to call any time"
+      details: "+92 324 4494808",
+      description: "Talk to our team directly",
+      href: "tel:+923244494808"
     },
     {
       icon: <MapPin className="h-6 w-6" />,
-      title: "Visit Us",
+      title: "Location",
       details: "Remote First",
       description: "Serving clients worldwide"
     },
@@ -109,6 +127,7 @@ const Contact = () => {
                     <Input
                       id="name"
                       name="name"
+                      autoComplete="name"
                       type="text"
                       value={formData.name}
                       onChange={handleChange}
@@ -124,6 +143,7 @@ const Contact = () => {
                     <Input
                       id="email"
                       name="email"
+                      autoComplete="email"
                       type="email"
                       value={formData.email}
                       onChange={handleChange}
@@ -141,6 +161,7 @@ const Contact = () => {
                   <Input
                     id="company"
                     name="company"
+                      autoComplete="organization"
                     type="text"
                     value={formData.company}
                     onChange={handleChange}
@@ -165,9 +186,9 @@ const Contact = () => {
                   />
                 </div>
 
-                <Button type="submit" variant="hero" size="lg" className="w-full">
+                <Button type="submit" variant="hero" size="lg" className="w-full" disabled={sending}>
                   <Send className="mr-2 h-5 w-5" />
-                  Send Message
+                  {sending ? "Sending..." : "Send Message"}
                 </Button>
               </form>
             </CardContent>
@@ -184,7 +205,7 @@ const Contact = () => {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-4">
               {contactInfo.map((info, index) => (
                 <Card key={index} className="bg-card border-border hover:border-primary/50 transition-all duration-300">
                   <CardContent className="p-6">
@@ -192,9 +213,11 @@ const Contact = () => {
                       <div className="text-primary">
                         {info.icon}
                       </div>
-                      <div>
+                      <div className="min-w-0">
                         <h4 className="font-semibold mb-1">{info.title}</h4>
-                        <p className="text-primary font-medium mb-1">{info.details}</p>
+                        <p className="text-primary font-medium mb-1 break-words">
+                          {info.href ? <a href={info.href} className="hover:underline whitespace-nowrap text-sm xl:text-[0.9rem]">{info.details}</a> : info.details}
+                        </p>
                         <p className="text-sm text-muted-foreground">{info.description}</p>
                       </div>
                     </div>
@@ -204,7 +227,7 @@ const Contact = () => {
             </div>
 
             <div className="mt-8 p-6 bg-gradient-secondary rounded-lg border border-border">
-              <h4 className="font-semibold text-lg mb-3">Why Choose FusionFronts?</h4>
+              <h3 className="font-semibold text-lg mb-3">Why Choose FusionFronts?</h3>
               <ul className="space-y-2 text-muted-foreground">
                 <li>✅ AI-powered solutions & automation</li>
                 <li>✅ 100% client satisfaction rate</li>

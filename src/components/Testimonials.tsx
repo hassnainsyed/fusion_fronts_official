@@ -1,6 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader } from "./ui/card";
 import { Star, Quote } from "lucide-react";
-import portfolio1 from '@/assets/portfolio-1.jpg';
 
 const Testimonials = () => {
   const testimonials = [
@@ -11,7 +10,6 @@ const Testimonials = () => {
       content:
         "The team at FusionFronts transformed our outdated platform into a cutting-edge application. Their technical expertise and creative approach made all the difference.",
       rating: 5,
-      image: portfolio1,
     },
     {
       name: "Syed Hammas Bukhari",
@@ -20,7 +18,6 @@ const Testimonials = () => {
       content:
         "FusionFronts delivered exactly what we needed - a modern, responsive website that perfectly represents our brand.",
       rating: 5,
-      image: portfolio1,
     },
     {
       name: "Umair Ahmad",
@@ -29,7 +26,6 @@ const Testimonials = () => {
       content:
         "Highly Recommended.",
       rating: 5,
-      image: portfolio1,
     },
     {
       name: "David Smith",
@@ -38,7 +34,6 @@ const Testimonials = () => {
       content:
         "Our marketplace platform has been a huge success thanks to FusionFronts. The user experience they designed is intuitive and the functionality is flawless.",
       rating: 5,
-      image: portfolio1,
     },
   ];
 
@@ -49,7 +44,7 @@ const Testimonials = () => {
   };
 
   return (
-    <section className="py-24 bg-background">
+    <section id="testimonials" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
@@ -64,7 +59,7 @@ const Testimonials = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {testimonials.map((testimonial, index) => (
             <Card
               key={index}
@@ -74,15 +69,16 @@ const Testimonials = () => {
               <CardHeader className="relative">
                 <Quote className="absolute top-0 right-0 h-8 w-8 text-primary/20" />
                 <div className="flex items-center gap-3 mb-4">
-                  <img
-                    src={testimonial.image}
-                    alt={testimonial.name}
-                    className="w-12 h-12 rounded-full object-cover border border-border shadow-sm"
-                  />
+                  <div
+                    aria-hidden
+                    className="w-12 h-12 shrink-0 rounded-full flex items-center justify-center font-semibold bg-primary/20 text-primary border border-primary/30"
+                  >
+                    {testimonial.name.split(' ').map((part) => part[0]).slice(0, 2).join('')}
+                  </div>
                   <div>
-                    <h4 className="font-semibold text-lg">
+                    <h3 className="font-semibold text-lg">
                       {testimonial.name}
-                    </h4>
+                    </h3>
                     <p className="text-sm text-muted-foreground">
                       {testimonial.role}
                     </p>
@@ -92,7 +88,7 @@ const Testimonials = () => {
                   </div>
                 </div>
 
-                <div className="flex gap-1 mb-4">
+                <div className="flex gap-1 mb-4" role="img" aria-label={`${testimonial.rating} out of 5 stars`}>
                   {renderStars(testimonial.rating)}
                 </div>
               </CardHeader>

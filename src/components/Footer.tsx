@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Github, Twitter, Linkedin, Instagram, ArrowUp } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { Button } from './ui/button';
 import LegalModal from "./ui/legal-modal";
 
@@ -10,13 +10,6 @@ const Footer = () => {
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
   };
 
   const openModal = (type: "privacy" | "terms") => {
@@ -47,20 +40,6 @@ const Footer = () => {
               Your creative and AI-powered development partner. We blend intelligent design with cutting-edge 
               AI-driven development to deliver high-impact digital solutions for clients worldwide.
             </p>
-            <div className="flex space-x-4">
-              <Button variant="ghost" size="sm" className="p-2">
-                <Github className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="sm" className="p-2">
-                <Twitter className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="sm" className="p-2">
-                <Linkedin className="h-5 w-5" />
-              </Button>
-              <Button variant="ghost" size="sm" className="p-2">
-                <Instagram className="h-5 w-5" />
-              </Button>
-            </div>
           </div>
 
           {/* Quick Links */}
@@ -68,44 +47,44 @@ const Footer = () => {
             <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-3">
               <li>
-                <button 
-                  onClick={() => scrollToSection('home')}
+                <a
+                  href="#home"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Home
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('services')}
+                <a
+                  href="#services"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Services
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('portfolio')}
+                <a
+                  href="#portfolio"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Portfolio
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('about')}
+                <a
+                  href="#about"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   About
-                </button>
+                </a>
               </li>
               <li>
-                <button 
-                  onClick={() => scrollToSection('contact')}
+                <a
+                  href="#contact"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Contact
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -148,6 +127,7 @@ const Footer = () => {
               variant="ghost" 
               size="sm" 
               onClick={scrollToTop}
+              aria-label="Back to top"
               className="p-2"
             >
               <ArrowUp className="h-4 w-4" />
