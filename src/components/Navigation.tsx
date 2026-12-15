@@ -3,13 +3,13 @@ import { Button } from './ui/button';
 import { Menu, X } from 'lucide-react';
 
 const links = [
-  ['Home', '#home'],
-  ['Services', '#services'],
-  ['AI Ideas', '#industries'],
-  ['Portfolio', '#portfolio'],
-  ['Team', '#team'],
-  ['About', '#about'],
-  ['Contact', '#contact'],
+  ['Home', '/#home'],
+  ['Services', '/#services'],
+  ['AI Ideas', '/#industries'],
+  ['Portfolio', '/#portfolio'],
+  ['Team', '/#team'],
+  ['About', '/#about'],
+  ['Contact', '/#contact'],
 ];
 
 const Navigation = () => {
@@ -20,7 +20,7 @@ const Navigation = () => {
     <header className="fixed top-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-sm border-b border-border">
       <nav aria-label="Main" className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          <a href="#home" onClick={close} className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+          <a href="/#home" onClick={close} className="text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
             FusionFronts
           </a>
 
@@ -32,7 +32,7 @@ const Navigation = () => {
               </a>
             ))}
             <Button variant="hero" size="sm" asChild>
-              <a href="#contact">Get Started</a>
+              <a href="/#contact">Get Started</a>
             </Button>
           </div>
 
@@ -63,7 +63,7 @@ const Navigation = () => {
               </a>
             ))}
             <Button variant="hero" className="w-full mt-2" asChild>
-              <a href="#contact" onClick={close}>Get Started</a>
+              <a href="/#contact" onClick={close}>Get Started</a>
             </Button>
           </div>
         )}

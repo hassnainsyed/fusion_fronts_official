@@ -50,9 +50,10 @@ const Contact = () => {
           setFormData({ name: '', email: '', company: '', message: '' });
         },
         (error) => {
+          console.error("EmailJS:", error);
           toast({
             title: "Failed to Send",
-            description: error?.text || "Something went wrong, please try again later.",
+            description: "Please email us at fusionfrontsofficial@gmail.com or call +92 324 4494808 instead.",
             variant: "destructive",
           });
         }
