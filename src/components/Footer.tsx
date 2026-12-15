@@ -47,10 +47,26 @@ const Footer = () => {
               </li>
               <li>
                 <a
+                  href="/#industries"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
+                  AI Ideas
+                </a>
+              </li>
+              <li>
+                <a
                   href="/#portfolio"
                   className="text-muted-foreground hover:text-primary transition-colors"
                 >
                   Portfolio
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/#team"
+                  className="text-muted-foreground hover:text-primary transition-colors"
+                >
+                  Team
                 </a>
               </li>
               <li>
