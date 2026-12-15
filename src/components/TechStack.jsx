@@ -45,7 +45,7 @@ const TechStack = () => {
     {
       name: "Next.js",
       category: "React Framework",
-      logo: <SiNextdotjs className="w-12 h-12 text-black dark:text-white" />
+      logo: <SiNextdotjs className="w-12 h-12 text-white" />
     },
     {
       name: "Node.js",
@@ -90,7 +90,7 @@ const TechStack = () => {
   ];
 
   return (
-    <section className="py-24 bg-background">
+    <section id="tech-stack" className="py-24 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
@@ -105,10 +105,10 @@ const TechStack = () => {
           {technologies.map((tech, index) => (
             <div 
               key={index}
-              className="text-center p-6 rounded-lg border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-medium group cursor-pointer bg-card"
+              className="text-center p-6 rounded-lg border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-medium group bg-card"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300 text-primary">
+              <div className="flex justify-center text-4xl mb-4 group-hover:scale-110 transition-transform duration-300 text-primary">
                 {tech.logo}
               </div>
               <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors">

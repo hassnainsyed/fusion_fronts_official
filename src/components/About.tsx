@@ -26,7 +26,7 @@ const About = () => {
   ];
 
   const achievements = [
-    "50+ successful projects delivered worldwide",
+    "35+ successful projects delivered worldwide",
     "100% client satisfaction rate maintained",
     "AI-powered automation and intelligent chatbot integrations for growing businesses",
     "Full-featured card marketplace platform development",

@@ -116,8 +116,24 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+  }
+
   body {
     @apply bg-background text-foreground;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
   }
 }
 
@@ -140,16 +156,4 @@ All colors MUST be HSL.
 @keyframes ff-drift-3 {
   0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
   50%      { transform: translate(-120px, 60px) scale(1.15); opacity: 0.5; }
-}
-
-@keyframes ff-shimmer {
-  0%   { transform: translate(-30%, -30%) rotate(0deg); }
-  100% { transform: translate(-30%, -30%) rotate(360deg); }
-}
-
-@keyframes ff-float-up {
-  0%   { transform: translateY(20px); opacity: 0; }
-  10%  { opacity: 0.8; }
-  90%  { opacity: 0.8; }
-  100% { transform: translateY(-110vh); opacity: 0; }
 }

@@ -57,7 +57,7 @@ const Services = () => {
           {services.map((service, index) => (
             <Card 
               key={index} 
-              className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-large group cursor-pointer"
+              className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-large group"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <CardHeader className="text-center">
