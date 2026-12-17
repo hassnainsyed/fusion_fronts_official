@@ -4,6 +4,25 @@ import {
 } from "react-icons/si";
 import { Bot, Sparkles, Brain, Cpu } from "lucide-react";
 
+/** One sliding line of cards. The extra copies only fill the loop, so they are hidden from screen readers. */
+const Row = ({ items, reverse = false }) => (
+  <div className={`ff-marquee ${reverse ? 'ff-marquee-reverse' : ''}`}>
+    {[0, 1, 2].map((copy) => (
+      <ul key={copy} aria-hidden={copy > 0 || undefined}>
+        {items.map((tech) => (
+          <li key={tech.name} className="flex items-center gap-5 rounded-lg border border-border bg-card px-7 py-6 transition-colors duration-300 hover:border-primary">
+            {tech.logo}
+            <div>
+              <h3 className="font-semibold text-xl whitespace-nowrap">{tech.name}</h3>
+              <p className="text-sm text-muted-foreground whitespace-nowrap">{tech.category}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    ))}
+  </div>
+);
+
 const TechStack = () => {
 
   const technologies = [
@@ -90,7 +109,7 @@ const TechStack = () => {
   ];
 
   return (
-    <section id="tech-stack" className="py-24 bg-background">
+    <section id="tech-stack" className="py-24 bg-background overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
@@ -101,26 +120,12 @@ const TechStack = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {technologies.map((tech, index) => (
-            <div 
-              key={index}
-              className="text-center p-6 rounded-lg border border-border hover:border-primary/50 transition-all duration-300 hover:shadow-medium group bg-card"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <div className="flex justify-center text-4xl mb-4 group-hover:scale-110 transition-transform duration-300 text-primary">
-                {tech.logo}
-              </div>
-              <h3 className="font-semibold text-lg mb-2 group-hover:text-primary transition-colors">
-                {tech.name}
-              </h3>
-              <p className="text-sm text-muted-foreground">
-                {tech.category}
-              </p>
-            </div>
-          ))}
-        </div>
+      </div>
 
+      <Row items={technologies.slice(0, 8)} />
+      <Row items={technologies.slice(8)} reverse />
+
+      <div className="container mx-auto px-4">
         <div className="mt-16 text-center">
           <p className="text-lg text-muted-foreground mb-8">
             Always learning and adapting to new technologies — especially in AI — to stay ahead of the curve.

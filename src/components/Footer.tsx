@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { Button } from './ui/button';
+import Wordmark from './Wordmark';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -9,7 +10,7 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-background border-t border-border">
+    <footer className="bg-background border-t border-border overflow-hidden">
       <div className="container mx-auto px-4 py-16">
       <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Company Info */}
@@ -103,8 +104,10 @@ const Footer = () => {
           </div>
         </div>
 
+        <Wordmark />
+
         {/* Bottom Bar */}
-        <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+        <div className="border-t border-border pt-8 flex flex-col md:flex-row justify-between items-center">
           <div className="text-muted-foreground text-sm mb-4 md:mb-0">
             © {currentYear} FusionFronts. All rights reserved.
           </div>

@@ -156,3 +156,109 @@ All colors MUST be HSL.
   0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.35; }
   50%      { transform: translate(-120px, 60px) scale(1.15); opacity: 0.5; }
 }
+
+/* ============================================================
+   Pieces brought over from the new design
+   ============================================================ */
+
+:root {
+  --ff-red: 8 100% 61%;
+  --ff-blue: 209 78% 46%;
+  --ff-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---------- 3D logo in the hero ---------- */
+.ff-stage { position: relative; height: min(105vw, 26rem); perspective: 1500px; pointer-events: none; }
+.ff-mark {
+  position: absolute; inset: 0; margin: auto; height: 90%; aspect-ratio: 336 / 564;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(10deg - var(--my, 0) * 22deg)) rotateY(calc(-32deg + var(--mx, 0) * 46deg + var(--s, 0) * 60deg));
+  transition: transform 0.5s ease-out;
+}
+.ff-slab { position: absolute; inset: 0; transform-style: preserve-3d; }
+.ff-slab svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ff-slab-red { translate: calc(var(--s, 0) * 70%) calc(var(--s, 0) * -28%); animation: ff-lock-red 1.5s 0.1s var(--ff-out) backwards; }
+.ff-slab-blue { translate: calc(var(--s, 0) * -70%) calc(var(--s, 0) * 28%); animation: ff-lock-blue 1.5s 0.1s var(--ff-out) backwards; }
+.ff-slab-red .ff-face { fill: hsl(var(--ff-red)); }
+.ff-slab-red .ff-side { fill: hsl(6 78% 42%); }
+.ff-slab-blue .ff-face { fill: hsl(var(--ff-blue)); }
+.ff-slab-blue .ff-side { fill: hsl(211 80% 27%); }
+@media (min-width: 1024px) { .ff-stage { height: min(74vh, 40rem); } }
+@keyframes ff-lock-red { from { transform: translate3d(150%, -62%, 0); } }
+@keyframes ff-lock-blue { from { transform: translate3d(-150%, 62%, 0); } }
+
+/* ---------- Service cards ---------- */
+/* --p runs from 0 to 1 as the card scrolls in; each column arrives from its own side */
+.ff-card-slot { --p: 1; --from: -1; perspective: 1000px; }
+.ff-card-slot > div { height: 100%; translate: calc((1 - clamp(0, var(--p) * 1.7, 1)) * var(--from) * 40%) calc((1 - clamp(0, var(--p) * 1.7, 1)) * var(--from) * -18%); }
+.ff-card {
+  position: relative; height: 100%; overflow: hidden; isolation: isolate;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s ease-out, border-color 0.3s;
+}
+.ff-card::before {
+  content: ''; position: absolute; inset: -1px; z-index: -1;
+  background: linear-gradient(135deg, hsl(217 85% 45%), hsl(162 75% 27%));
+  clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%, 0 100%);
+  transition: clip-path 0.65s var(--ff-out);
+}
+.ff-card svg { transition: color 0.3s, transform 0.5s var(--ff-out); }
+.ff-card p { transition: color 0.3s; }
+@media (hover: hover) {
+  .ff-card:hover::before { clip-path: polygon(0 100%, 0 -70%, 100% -140%, 170% 100%, 0 100%); }
+  .ff-card:hover { border-color: transparent; }
+  .ff-card:hover svg { color: #fff; transform: scale(1.15); }
+  .ff-card:hover svg * { stroke-dasharray: 64; animation: ff-draw 1s ease-out; }
+  .ff-card:hover :is(h3, p) { color: #fff; }
+}
+@keyframes ff-draw { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
+
+/* ---------- Tech stack rows ---------- */
+.ff-marquee { --gap: 1.5rem; display: flex; gap: var(--gap); margin-bottom: var(--gap); }
+.ff-marquee ul { display: flex; flex: none; gap: var(--gap); animation: ff-slide 48s linear infinite; }
+.ff-marquee-reverse ul { animation-direction: reverse; }
+.ff-marquee:hover ul { animation-play-state: paused; }
+@keyframes ff-slide { to { transform: translateX(calc(-100% - var(--gap))); } }
+
+/* ---------- Team ---------- */
+/* Cut to the same slant as the logo */
+.ff-team { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+.ff-team li { min-width: 0; }
+.ff-team a { display: block; border-radius: 0.25rem; }
+.ff-portrait { height: clamp(14rem, 55vw, 24rem); overflow: hidden; clip-path: polygon(0 10%, 100% 0, 100% 90%, 0 100%); background: hsl(var(--secondary)); }
+.ff-portrait img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 1024px) {
+  .ff-team { display: flex; gap: 1.25rem; }
+  .ff-team li { flex: 1 1 0; transition: flex-grow 0.7s var(--ff-out); }
+  .ff-team li:is(:hover, :focus-within) { flex-grow: 1.7; }
+  .ff-portrait { height: 32rem; }
+  .ff-portrait img { filter: grayscale(1); transition: filter 0.5s; }
+  .ff-team li:is(:hover, :focus-within) img { filter: none; }
+  .ff-team li:is(:hover, :focus-within) h3 { color: hsl(var(--accent)); }
+  .ff-team h3 { transition: color 0.3s; }
+  .ff-team :is(h3, p) { white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) { .ff-team p { font-size: 0.875rem; } }
+
+/* ---------- Footer name ---------- */
+/* Archivo (SIL Open Font License), cut down to the letters of "FusionFronts" */
+@font-face {
+  font-family: 'FF Wordmark';
+  src: url('./assets/fonts/archivo-wordmark.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+.ff-wordmark {
+  margin-block: 3.5rem 2rem; white-space: nowrap; cursor: default;
+  font-family: 'FF Wordmark', 'Inter Variable', sans-serif; font-size: min(16.2vw, 14.6rem); font-weight: 850; line-height: 1.05; letter-spacing: -0.04em;
+  background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.ff-wordmark span { font-stretch: 84%; transition: font-stretch 0.35s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-marquee { padding-inline: 1rem; }
+  .ff-marquee ul { flex: 1; flex-wrap: wrap; justify-content: center; animation: none; }
+  .ff-marquee ul + ul { display: none; }
+  .ff-card, .ff-card::before, .ff-card svg, .ff-team li, .ff-portrait img, .ff-wordmark span, .ff-mark { transition-duration: 0.01ms !important; }
+}
