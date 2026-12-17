@@ -19,7 +19,7 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Inter Variable', 'Inter', 'sans-serif'],
+				sans: ['Archivo Variable', 'Archivo', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

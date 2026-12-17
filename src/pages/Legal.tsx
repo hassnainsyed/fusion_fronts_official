@@ -12,9 +12,9 @@ const Out = ({ href, children }: { href: string; children: ReactNode }) => (
 const LegalPage = ({ title, intro, sections }: { title: string; intro: ReactNode; sections: [string, ReactNode][] }) => (
   <div className="min-h-screen bg-background">
     <Navigation />
-    <main className="container mx-auto px-4 pt-32 pb-24">
+    <main className="ff-wrap pt-36 pb-24">
       <article className="max-w-3xl mx-auto leading-relaxed text-muted-foreground [&_p+p]:mt-4 [&_ul+p]:mt-4 [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-2 [&_strong]:text-foreground">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 text-foreground">{title}</h1>
+        <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight mb-4 text-foreground">{title}</h1>
         <p className="text-sm mb-8">Last updated: {UPDATED}</p>
         <div>{intro}</div>
         {sections.map(([heading, body]) => (
