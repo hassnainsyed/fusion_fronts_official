@@ -2,8 +2,6 @@ import Hassnain from '@/assets/optimized/syed-hassnain-360.webp';
 import HassnainLarge from '@/assets/optimized/syed-hassnain-720.webp';
 import Hussain from '@/assets/optimized/syed-hussain-iqrar-360.webp';
 import HussainLarge from '@/assets/optimized/syed-hussain-iqrar-720.webp';
-import Raza from '@/assets/optimized/raza-haider-360.webp';
-import RazaLarge from '@/assets/optimized/raza-haider-720.webp';
 import Armughan from '@/assets/optimized/armughan-javed-360.webp';
 import ArmughanLarge from '@/assets/optimized/armughan-javed-720.webp';
 
@@ -30,14 +28,6 @@ const Team = () => {
     },
     {
       id: 3,
-      name: "Raza Haider",
-      designation: "Senior Software Engineer",
-      image: Raza,
-      imageLarge: RazaLarge,
-      linkedin: "https://www.linkedin.com/in/razah1214/"
-    },
-    {
-      id: 4,
       name: "Syed Hussain Iqrar",
       designation: "Senior Software Engineer",
       image: Hussain,
@@ -67,7 +57,7 @@ const Team = () => {
                   <img
                     src={member.image}
                     srcSet={`${member.image} 360w, ${member.imageLarge} 720w`}
-                    sizes="(min-width: 1024px) 34vw, 50vw"
+                    sizes="(min-width: 1024px) 45vw, (min-width: 640px) 33vw, 50vw"
                     loading="lazy"
                     decoding="async"
                     alt={`${member.name}, ${member.designation} at FusionFronts`}

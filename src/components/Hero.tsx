@@ -7,8 +7,8 @@ import { leaving, useScrub } from '@/motion/useScrub';
 
 const Hero = () => {
   const ref = useRef<HTMLElement>(null);
-  // The logo splits apart as the hero scrolls away, and tilts toward the mouse
-  useScrub(ref, (p, el) => el.style.setProperty('--s', p.toFixed(4)), leaving);
+  // On wide screens the logo splits apart as the hero scrolls away, and tilts toward the mouse
+  useScrub(ref, (p, el) => el.style.setProperty('--leaving', p.toFixed(4)), leaving);
   const tilt = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType !== 'mouse') return;
     e.currentTarget.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));

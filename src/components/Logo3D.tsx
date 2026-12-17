@@ -1,3 +1,5 @@
+import { useRef } from 'react';
+import { useScrub } from '@/motion/useScrub';
 import { BLUE, RED } from './LogoMark';
 
 const DEPTH = 20;
@@ -13,13 +15,18 @@ const Slab = ({ d, name }: { d: string; name: 'red' | 'blue' }) => (
   </div>
 );
 
-const Logo3D = () => (
-  <div className="ff-stage" aria-hidden>
-    <div className="ff-mark">
-      <Slab d={RED} name="red" />
-      <Slab d={BLUE} name="blue" />
+const Logo3D = () => {
+  const ref = useRef<HTMLDivElement>(null);
+  // On small screens the logo sits below the text: it starts apart and is locked once fully in view
+  useScrub(ref, (p, el) => el.style.setProperty('--apart', (1 - p).toFixed(4)), (r, vh) => (vh - r.top) / r.height);
+  return (
+    <div ref={ref} className="ff-stage" aria-hidden>
+      <div className="ff-mark">
+        <Slab d={RED} name="red" />
+        <Slab d={BLUE} name="blue" />
+      </div>
     </div>
-  </div>
-);
+  );
+};
 
 export default Logo3D;
