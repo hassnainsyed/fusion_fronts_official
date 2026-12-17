@@ -1,10 +1,13 @@
-import { useEffect, useState, useRef } from 'react';
+import { lazy, Suspense, useEffect, useState, useRef } from 'react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toasts';
+
+// Only needed once someone starts filling in the form
+const Toaster = lazy(() => import('./ui/toaster').then((m) => ({ default: m.Toaster })));
 
 const Contact = () => {
   const { toast } = useToast();
@@ -17,6 +20,7 @@ const Contact = () => {
   });
 
   const [sending, setSending] = useState(false);
+  const [started, setStarted] = useState(false);
 
   // "Discuss these ideas" in the industries section starts the message for the visitor
   useEffect(() => {
@@ -119,7 +123,7 @@ const Contact = () => {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+              <form ref={formRef} onFocus={() => setStarted(true)} onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="name" className="block text-sm font-medium mb-2">
@@ -241,6 +245,7 @@ const Contact = () => {
           </div>
         </div>
       </div>
+      {started && <Suspense><Toaster /></Suspense>}
     </section>
   );
 };

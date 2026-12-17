@@ -2,8 +2,10 @@ import type { ReactNode } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { CheckCircle, Info, Sparkles, XCircle } from 'lucide-react';
 import namazSmall from '@/assets/optimized/namaz360-640.webp';
+import namazMedium from '@/assets/optimized/namaz360-800.webp';
 import namazLarge from '@/assets/optimized/namaz360-1280.webp';
 import cardSmall from '@/assets/optimized/card-marketplace-640.webp';
+import cardMedium from '@/assets/optimized/card-marketplace-800.webp';
 import cardLarge from '@/assets/optimized/card-marketplace-1280.webp';
 
 /** Drawn in code, so it weighs nothing and stays sharp */
@@ -54,7 +56,7 @@ interface Project {
   aiIdea: string;
   credit?: { text: string; label: string; url: string };
   tags: string[];
-  image?: { small: string; large: string; alt: string };
+  image?: { small: string; medium: string; large: string; alt: string };
   art?: ReactNode;
 }
 
@@ -73,7 +75,7 @@ const projects: Project[] = [
     description:
       "A full-fledged Islamic app with namaz alerts, Quran access, Hadith collections, and Islamic books management — designed for global users.",
     aiIdea: "Search Quran and Hadith by meaning, with the source shown for every result.",
-    image: { small: namazSmall, large: namazLarge, alt: "Namaz 360 Islamic mobile app artwork with prayer, Quran and compass" },
+    image: { small: namazSmall, medium: namazMedium, large: namazLarge, alt: "Namaz 360 Islamic mobile app artwork with prayer, Quran and compass" },
     tags: ["React Native", "Mobile App", "Islamic", "Productivity"],
   },
   {
@@ -81,7 +83,7 @@ const projects: Project[] = [
     description:
       "A full-featured marketplace with buy/sell interface, user dashboard, and responsive UI. Built with React.js and modern design principles.",
     aiIdea: "Snap a photo of a card to identify it and fill in the listing.",
-    image: { small: cardSmall, large: cardLarge, alt: "Card Marketplace Platform artwork with collectible trading cards" },
+    image: { small: cardSmall, medium: cardMedium, large: cardLarge, alt: "Card Marketplace Platform artwork with collectible trading cards" },
     tags: ["React.js", "UI/UX", "E-commerce", "Responsive"],
   },
   {
@@ -116,7 +118,7 @@ const Portfolio = () => (
               {project.image ? (
                 <img
                   src={project.image.small}
-                  srcSet={`${project.image.small} 640w, ${project.image.large} 1280w`}
+                  srcSet={`${project.image.small} 640w, ${project.image.medium} 800w, ${project.image.large} 1280w`}
                   sizes="(min-width: 768px) 50vw, 100vw"
                   width={1280}
                   height={853}

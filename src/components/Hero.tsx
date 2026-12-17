@@ -1,25 +1,12 @@
-import { useRef } from 'react';
 import { Button } from './ui/button';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import NeuralNetwork from './NeuralNetwork';
 import Logo3D from './Logo3D';
-import { leaving, useScrub } from '@/motion/useScrub';
 
 const Hero = () => {
-  const ref = useRef<HTMLElement>(null);
-  // On wide screens the logo splits apart as the hero scrolls away, and tilts toward the mouse
-  useScrub(ref, (p, el) => el.style.setProperty('--leaving', p.toFixed(4)), leaving);
-  const tilt = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== 'mouse') return;
-    e.currentTarget.style.setProperty('--mx', (e.clientX / window.innerWidth - 0.5).toFixed(3));
-    e.currentTarget.style.setProperty('--my', (e.clientY / window.innerHeight - 0.5).toFixed(3));
-  };
-
   return (
     <section
       id="home"
-      ref={ref}
-      onPointerMove={tilt}
       className="relative isolate min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* ============ ANIMATED BACKGROUND ============ */}
@@ -108,7 +95,7 @@ const Hero = () => {
 
       {/* ============ CONTENT ============ */}
       <div className="relative container mx-auto px-4 pt-28 pb-16 lg:py-28 grid lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center gap-8">
-        <div className="animate-fade-in">
+        <div>
           <h1 className="text-5xl md:text-6xl xl:text-7xl font-bold mb-6 leading-tight">
             Your Creative &{' '}
             <span className="whitespace-nowrap bg-gradient-primary bg-clip-text text-transparent">
@@ -144,15 +131,15 @@ const Hero = () => {
 
           {/* Stats */}
           <div className="grid grid-cols-3 gap-4 md:gap-8 mt-12 max-w-2xl">
-            <div className="animate-slide-up">
+            <div>
               <div className="text-4xl font-bold text-primary mb-2">35+</div>
               <div className="text-muted-foreground">Projects Completed</div>
             </div>
-            <div className="animate-slide-up">
+            <div>
               <div className="text-4xl font-bold text-accent mb-2">100%</div>
               <div className="text-muted-foreground">Client Satisfaction</div>
             </div>
-            <div className="animate-slide-up">
+            <div>
               <div className="text-4xl font-bold text-primary mb-2">3+</div>
               <div className="text-muted-foreground">Years Experience</div>
             </div>

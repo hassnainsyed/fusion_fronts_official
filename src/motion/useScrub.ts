@@ -34,8 +34,6 @@ const wake = () => {
 export const through = (r: DOMRect, vh: number) => (vh - r.top) / (vh + r.height);
 /** 0 at the bottom edge, 1 by the time the element's top is well into view. */
 export const entering = (r: DOMRect, vh: number) => (vh - r.top) / (vh * 0.65);
-/** 0 while the element's top is at the top of the screen, 1 when it has scrolled out. */
-export const leaving = (r: DOMRect) => -r.top / r.height;
 
 /** Ties a value from 0 to 1 to scroll position. Does nothing when the visitor prefers less motion. */
 export const useScrub = (
