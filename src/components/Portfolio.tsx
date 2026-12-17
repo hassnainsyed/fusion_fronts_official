@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { CheckCircle, Info, Sparkles, XCircle } from 'lucide-react';
+import { CheckCircle, ExternalLink, Info, Sparkles, XCircle } from 'lucide-react';
 import namazSmall from '@/assets/optimized/namaz360-640.webp';
 import namazMedium from '@/assets/optimized/namaz360-800.webp';
 import namazLarge from '@/assets/optimized/namaz360-1280.webp';
@@ -54,7 +54,7 @@ interface Project {
   title: string;
   description: string;
   aiIdea: string;
-  credit?: { text: string; label: string; url: string };
+  link?: string;
   tags: string[];
   image?: { small: string; medium: string; large: string; alt: string };
   art?: ReactNode;
@@ -65,13 +65,14 @@ const projects: Project[] = [
     title: "React Native Toastify",
     description:
       "A highly popular React Native toast notification library with over 20 million downloads worldwide, offering customizable and user-friendly alerts for mobile apps.",
-    credit: { text: "Created by our former teammate Zahid Ali.", label: "View on npm", url: "https://www.npmjs.com/package/toastify-react-native" },
+    link: "https://www.npmjs.com/package/toastify-react-native",
     aiIdea: "Alerts that learn which messages matter to each user and group the rest.",
     art: <ToastArt />,
     tags: ["React Native", "Library", "UI/UX", "Notifications"],
   },
   {
     title: "Namaz 360 App",
+    link: "https://play.google.com/store/apps/details?id=com.codex.prayer",
     description:
       "A full-fledged Islamic app with namaz alerts, Quran access, Hadith collections, and Islamic books management — designed for global users.",
     aiIdea: "Search Quran and Hadith by meaning, with the source shown for every result.",
@@ -137,14 +138,6 @@ const Portfolio = () => (
               <CardDescription className="text-muted-foreground">
                 {project.description}
               </CardDescription>
-              {project.credit && (
-                <p className="text-sm">
-                  {project.credit.text}{' '}
-                  <a href={project.credit.url} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
-                    {project.credit.label}
-                  </a>
-                </p>
-              )}
             </CardHeader>
 
             <CardContent className="flex flex-col flex-1 gap-5">
@@ -162,6 +155,18 @@ const Portfolio = () => (
                   {project.aiIdea}
                 </p>
               </div>
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View ${project.title} (opens in a new tab)`}
+                  className="inline-flex items-center justify-center gap-2 self-stretch sm:self-start rounded-md border border-primary/50 px-5 py-2.5 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
+                >
+                  View project
+                  <ExternalLink aria-hidden className="h-4 w-4" />
+                </a>
+              )}
             </CardContent>
           </Card>
         ))}

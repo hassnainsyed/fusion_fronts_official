@@ -16,8 +16,8 @@ const ServiceCard = ({ icon, title, description, index }: Props) => {
   const lean = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const r = e.currentTarget.getBoundingClientRect();
-    e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 12}deg`);
-    e.currentTarget.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 12}deg`);
+    e.currentTarget.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 4}deg`);
+    e.currentTarget.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 4}deg`);
   };
   const rest = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.style.removeProperty('--rx');

@@ -69,26 +69,6 @@ const Team = () => {
             </li>
           ))}
         </ul>
-
-        <div className="mt-16 text-center">
-          <p className="text-lg text-muted-foreground mb-8">
-            Our diverse team brings together expertise from various domains to deliver exceptional results.
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <span className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm border border-primary/20">
-              Experienced
-            </span>
-            <span className="px-4 py-2 bg-accent/10 text-accent rounded-full text-sm border border-accent/20">
-              Collaborative
-            </span>
-            <span className="px-4 py-2 bg-primary/10 text-primary rounded-full text-sm border border-primary/20">
-              Innovative
-            </span>
-            <span className="px-4 py-2 bg-accent/10 text-accent rounded-full text-sm border border-accent/20">
-              Dedicated
-            </span>
-          </div>
-        </div>
       </div>
     </section>
   );

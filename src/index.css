@@ -187,18 +187,18 @@ All colors MUST be HSL.
 }
 .ff-card::before {
   content: ''; position: absolute; inset: -1px; z-index: -1;
-  background: linear-gradient(135deg, hsl(217 85% 45%), hsl(162 75% 27%));
+  background: linear-gradient(135deg, hsl(217 45% 13%), hsl(168 40% 10%));
   clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%, 0 100%);
-  transition: clip-path 0.65s var(--ff-out);
+  transition: clip-path 1s var(--ff-out);
 }
 .ff-card svg { transition: color 0.3s, transform 0.5s var(--ff-out); }
 .ff-card p { transition: color 0.3s; }
 @media (hover: hover) {
   .ff-card:hover::before { clip-path: polygon(0 100%, 0 -70%, 100% -140%, 170% 100%, 0 100%); }
-  .ff-card:hover { border-color: transparent; }
-  .ff-card:hover svg { color: #fff; transform: scale(1.15); }
-  .ff-card:hover svg * { stroke-dasharray: 64; animation: ff-draw 1s ease-out; }
-  .ff-card:hover :is(h3, p) { color: #fff; }
+  .ff-card:hover { border-color: hsl(var(--primary) / 0.45); }
+  .ff-card:hover svg { transform: scale(1.06); }
+  .ff-card:hover svg * { stroke-dasharray: 64; animation: ff-draw 1.4s ease-out; }
+  .ff-card:hover p { color: hsl(var(--foreground) / 0.85); }
 }
 @keyframes ff-draw { from { stroke-dashoffset: 64; } to { stroke-dashoffset: 0; } }
 
