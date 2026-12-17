@@ -1,6 +1,5 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-
-import { Palette, Code, Smartphone, Globe, Layers, Zap, Bot } from 'lucide-react';
+import { AppWindow, Bot, Code, Globe, Layers, Palette, Smartphone } from 'lucide-react';
+import ServiceCard from './ServiceCard';
 
 const Services = () => {
   const services = [
@@ -10,7 +9,7 @@ const Services = () => {
       description: "We integrate AI, machine learning, and intelligent automation into your products — from smart chatbots to workflow automation that saves time and unlocks smarter decisions."
     },
     {
-      icon: <Palette className="h-12 w-12 text-primary" />,
+      icon: <AppWindow className="h-12 w-12 text-primary" />,
       title: "Software Development",
       description: "Custom web and mobile applications built with modern technologies and AI-assisted development practices to streamline workflows, enhance user experiences, and scale your business."
     },
@@ -42,40 +41,22 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-24 bg-secondary/50">
+    <section id="services" className="py-24 bg-secondary/50 overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Our <span className="bg-gradient-primary bg-clip-text text-transparent">Services</span>
+            What We <span className="bg-gradient-primary bg-clip-text text-transparent">Do</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             We offer comprehensive, AI-powered digital solutions to help your business thrive in the digital landscape.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
-            <Card 
-              key={index} 
-              className="bg-card border-border hover:border-primary/50 transition-all duration-300 hover:shadow-large group"
-              style={{ animationDelay: `${index * 0.1}s` }}
-            >
-              <CardHeader className="text-center">
-                <div className="mx-auto mb-4 group-hover:scale-110 transition-transform duration-300">
-                  {service.icon}
-                </div>
-                <CardTitle className="text-2xl group-hover:text-primary transition-colors">
-                  {service.title}
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center text-muted-foreground">
-                  {service.description}
-                </CardDescription>
-              </CardContent>
-            </Card>
+            <ServiceCard key={service.title} {...service} index={index} />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

@@ -8,6 +8,16 @@
     <meta name="author" content="FusionFronts" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="theme-color" content="#020817" />
+    <!-- Going to a section (/#contact): lay out the whole page first so it lands in the right place -->
+    <script>
+      (function () {
+        var jump = function () { document.documentElement.classList.add("ff-jump"); };
+        if (location.hash) jump();
+        addEventListener("click", function (e) {
+          if (e.target.closest && e.target.closest('a[href*="#"]')) jump();
+        }, true);
+      })();
+    </script>
     <link rel="canonical" href="__SITE_URL__/" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -42,10 +52,9 @@
             "areaServed": "Worldwide",
             "knowsAbout": ["Artificial intelligence", "Workflow automation", "Chatbots", "Web development", "React", "React Native", "Mobile app development", "UI/UX design", "Brand identity"],
             "employee": [
-              { "@type": "Person", "name": "Syed Hassnain", "jobTitle": "CTO - Lead Developer", "sameAs": "https://www.linkedin.com/in/syed-hassnain/" },
-              { "@type": "Person", "name": "Armughan Javed", "jobTitle": "CEO - Principal AI Engineer", "sameAs": "https://www.linkedin.com/in/m-armughan-javed-9674b81b6/" },
-              { "@type": "Person", "name": "Raza Haider", "jobTitle": "Senior Software Engineer", "sameAs": "https://www.linkedin.com/in/razah1214/" },
-              { "@type": "Person", "name": "Syed Hussain Iqrar", "jobTitle": "Senior Software Engineer", "sameAs": "https://www.linkedin.com/in/syed-hussain-iqrar-71388b236/" }
+              { "@type": "Person", "name": "Syed Hassnain", "jobTitle": "Founder & CEO", "sameAs": "https://www.linkedin.com/in/syed-hassnain/" },
+              { "@type": "Person", "name": "Armughan Javed", "jobTitle": "CTO & Director AI", "sameAs": "https://www.linkedin.com/in/m-armughan-javed-9674b81b6/" },
+              { "@type": "Person", "name": "Syed Hussain Iqrar", "jobTitle": "Director Engineering", "sameAs": "https://www.linkedin.com/in/syed-hussain-iqrar-71388b236/" }
             ],
             "hasOfferCatalog": {
               "@type": "OfferCatalog",

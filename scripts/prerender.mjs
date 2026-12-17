@@ -3,7 +3,14 @@
 import fs from "node:fs";
 import { render } from "../dist-ssr/entry-server.js";
 
-const template = fs.readFileSync("dist/index.html", "utf8");
+// Styles go inside the page and the main font is announced early, which saves two trips to the server
+const assets = fs.readdirSync("dist/assets");
+const font = assets.find((f) => /^inter-latin-wght-normal.*\.woff2$/.test(f));
+if (!font) throw new Error("main font not found");
+const template = fs.readFileSync("dist/index.html", "utf8")
+  .replace(/<link rel="stylesheet"[^>]*href="\/(assets\/[^"]+\.css)"[^>]*>/, (_, file) =>
+    `<link rel="preload" href="/assets/${font}" as="font" type="font/woff2" crossorigin />\n    <style>${fs.readFileSync(`dist/${file}`, "utf8")}</style>`);
+if (!template.includes("<style>")) throw new Error("styles were not placed in the page");
 if (!template.includes("<!--app-html-->")) throw new Error("app-html placeholder missing");
 const fill = (html, url) => html.replace("<!--app-html-->", () => render(url));
 

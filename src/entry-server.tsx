@@ -1,6 +1,12 @@
 import { renderToString } from 'react-dom/server'
-import { StaticRouter } from 'react-router-dom/server'
-import App from './App.tsx'
+import Index from './pages/Index'
+import { Privacy, Terms } from './pages/Legal'
+import NotFound from './pages/NotFound'
 
-export const render = (url: string) =>
-  renderToString(<StaticRouter location={url}><App /></StaticRouter>);
+const pages: Record<string, JSX.Element> = {
+  '/': <Index />,
+  '/privacy': <Privacy />,
+  '/terms': <Terms />,
+};
+
+export const render = (url: string) => renderToString(pages[url] ?? <NotFound />);

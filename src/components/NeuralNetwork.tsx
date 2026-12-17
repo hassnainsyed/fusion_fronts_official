@@ -102,8 +102,9 @@ const NeuralNetwork = () => {
     ro.observe(canvas);
     // Only animate while the hero is on screen
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()));
-    io.observe(canvas);
-    return () => { stop(); ro.disconnect(); io.disconnect(); };
+    // Let the page finish loading before the animation starts
+    const wait = window.setTimeout(() => io.observe(canvas), 600);
+    return () => { window.clearTimeout(wait); stop(); ro.disconnect(); io.disconnect(); };
   }, []);
 
   return (
