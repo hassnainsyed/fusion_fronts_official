@@ -10,17 +10,16 @@ const Team = () => {
     {
       id: 1,
       name: "Syed Hassnain",
-      designation: "CTO - Lead Developer",
+      designation: "Founder & CEO",
       image: Hassnain,
       imageLarge: HassnainLarge,
       imagePosition: "top",
-      zoom: 1.16,
       linkedin: "https://www.linkedin.com/in/syed-hassnain/"
     },
     {
       id: 2,
       name: "Armughan Javed",
-      designation: "CEO - Principal AI Engineer",
+      designation: "CTO & Director AI",
       image: Armughan,
       imageLarge: ArmughanLarge,
       imagePosition: "top",
@@ -29,7 +28,7 @@ const Team = () => {
     {
       id: 3,
       name: "Syed Hussain Iqrar",
-      designation: "Senior Software Engineer",
+      designation: "Director Engineering",
       image: Hussain,
       imageLarge: HussainLarge,
       imagePosition: "top",
@@ -61,7 +60,7 @@ const Team = () => {
                     loading="lazy"
                     decoding="async"
                     alt={`${member.name}, ${member.designation} at FusionFronts`}
-                    style={{ objectPosition: member.imagePosition ?? "center", transform: `scale(${member.zoom ?? 1})`, transformOrigin: "50% 0" }}
+                    style={{ objectPosition: member.imagePosition ?? "center" }}
                   />
                 </div>
                 <h3 className="mt-4 font-semibold text-lg md:text-xl">{member.name}</h3>
